@@ -79,13 +79,222 @@
 # Use `Model.destroy_all` code.
 # TODO!
 
-Model.destroy_all
+Role.destroy_all
+Actor.destroy_all
+Movie.destroy_all
+Studio.destroy_all
+Agent.destroy_all
 
 # Generate models and tables, according to the domain model.
 # TODO!
+
+
 # Insert data into the database that reflects the sample data shown above.
 # Do not use hard-coded foreign key IDs.
 # TODO!
+
+#INSERT STUDIO
+warner_bros = Studio.new
+warner_bros["name"] = "Warner Bros."
+warner_bros.save
+p warner_bros
+
+#INSERT AGENTS
+ari_emanuel = Agent.new
+ari_emanuel["name"] = "Ari Emanuel"
+ari_emanuel.save
+p ari_emanuel
+
+#INSERT MOVIES
+batman_begins = Movie.new
+batman_begins["title"] = "Batman Begins"
+batman_begins["year_released"] = 2005
+batman_begins["rated"] = "PG-13"
+batman_begins.save
+batman_begins.studio = warner_bros
+batman_begins.save
+p batman_begins
+
+the_dark_knight = Movie.new
+the_dark_knight["title"] = "The Dark Knight"
+the_dark_knight["year_released"] = 2008
+the_dark_knight["rated"] = "PG-13"
+the_dark_knight.save
+the_dark_knight.studio = warner_bros
+the_dark_knight.save
+p the_dark_knight
+
+the_dark_knight_rises = Movie.new
+the_dark_knight_rises["title"] = "The Dark Knight Rises"
+the_dark_knight_rises["year_released"] = 2012
+the_dark_knight_rises["rated"] = "PG-13"
+the_dark_knight_rises.save
+the_dark_knight_rises.studio = warner_bros
+the_dark_knight_rises.save
+p the_dark_knight_rises
+
+#INSERT ACTORS
+christian_bale = Actor.new
+christian_bale["name"] = "Christian Bale"
+christian_bale.agent = ari_emanuel
+christian_bale.save
+p christian_bale
+
+michael_caine = Actor.new
+michael_caine["name"] = "Michael Caine"
+michael_caine.save
+p michael_caine
+
+liam_neeson = Actor.new
+liam_neeson["name"] = "Liam Neeson"
+liam_neeson.save
+p liam_neeson
+
+katie_holmes = Actor.new
+katie_holmes["name"] = "Katie Holmes"
+katie_holmes.save
+p katie_holmes
+
+gary_oldman = Actor.new
+gary_oldman["name"] = "Gary Oldman"
+gary_oldman.save
+p gary_oldman
+
+heath_ledger = Actor.new
+heath_ledger["name"] = "Heath Ledger"
+heath_ledger.save
+p heath_ledger
+
+aaron_eckhart = Actor.new
+aaron_eckhart["name"] = "Aaron Eckhart"
+aaron_eckhart.save
+p aaron_eckhart
+
+maggie_gyllenhaal = Actor.new
+maggie_gyllenhaal["name"] = "Maggie Gyllenhaal"
+maggie_gyllenhaal.save
+p maggie_gyllenhaal
+
+tom_hardy = Actor.new
+tom_hardy["name"] = "Tom Hardy"
+tom_hardy.save
+p tom_hardy
+
+joseph_gordon_levitt = Actor.new
+joseph_gordon_levitt["name"] = "Joseph Gordon-Levitt"
+joseph_gordon_levitt.save
+p joseph_gordon_levitt
+
+anne_hathaway = Actor.new
+anne_hathaway["name"] = "Anne Hathaway"
+anne_hathaway.save
+p anne_hathaway
+
+#INSERT ROLES 
+new_role = Role.new
+new_role["character_name"] = "Bruce Wayne"
+new_role.movie = batman_begins
+new_role.actor = christian_bale
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Alfred"
+new_role.movie = batman_begins
+new_role.actor = michael_caine
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Ra's Al Ghul"
+new_role.movie = batman_begins
+new_role.actor = liam_neeson
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Rachel Dawes"
+new_role.movie = batman_begins
+new_role.actor = katie_holmes
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Commissioner Gordon"
+new_role.movie = batman_begins
+new_role.actor = gary_oldman
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Bruce Wayne"
+new_role.movie = the_dark_knight
+new_role.actor = christian_bale
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Joker"
+new_role.movie = the_dark_knight
+new_role.actor = heath_ledger
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Harvey Dent"
+new_role.movie = the_dark_knight
+new_role.actor = aaron_eckhart
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Alfred"
+new_role.movie = the_dark_knight
+new_role.actor = michael_caine
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Rachel Dawes"
+new_role.movie = the_dark_knight
+new_role.actor = maggie_gyllenhaal
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Bruce Wayne"
+new_role.movie = the_dark_knight_rises
+new_role.actor = christian_bale
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Commissioner Gordon"
+new_role.movie = the_dark_knight_rises
+new_role.actor = gary_oldman
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Bane"
+new_role.movie = the_dark_knight_rises
+new_role.actor = tom_hardy
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "John Blake"
+new_role.movie = the_dark_knight_rises
+new_role.actor = joseph_gordon_levitt
+new_role.save
+p new_role
+
+new_role = Role.new
+new_role["character_name"] = "Selina Kyle"
+new_role.movie = the_dark_knight_rises
+new_role.actor = anne_hathaway
+new_role.save
+p new_role
 
 # Prints a header for the movies output
 puts "Movies"
@@ -94,6 +303,10 @@ puts ""
 
 # Query the movies data and loop through the results to display the movies output.
 # TODO!
+
+Movie.includes(:studio).each do |movie|
+  puts "#{movie.title.ljust(22)} #{movie.year_released} #{movie.rated.ljust(6)} #{movie.studio.name}"
+end
 
 # Prints a header for the cast output
 puts ""
@@ -104,11 +317,21 @@ puts ""
 # Query the cast data and loop through the results to display the cast output for each movie.
 # TODO!
 
+Role.includes(:movie, :actor).each do |role|
+  puts "#{role.movie.title.ljust(22)} #{role.actor.name.ljust(20)} #{role.character_name}"
+end
+
 # Prints a header for the agent's list of represented actors output
 puts ""
 puts "Represented by agent"
 puts "===================="
 puts ""
 
+
 # Query the actor data and loop through the results to display the agent's list of represented actors output.
 # TODO!
+ari = Agent.find_by(name: "Ari Emanuel")
+
+ari.actors.each do |actor|
+  puts actor.name
+end
